@@ -7,6 +7,7 @@
 // Pieza: [código, posición, alza mm | null, origen, nota]
 // Posición: RD resorte del., AD amortiguador del., RT resorte/muelle tras., AT amortiguador tras., EX complemento.
 // En amortiguadores, el alza sólo se indica cuando son exclusivos de una altura.
+// excluye: pares de códigos que la guía de Dobinsons no combina entre sí.
 (function (root) {
   const B = 'https://dobinsons.com/';
   const CATALOGO = [
@@ -133,13 +134,20 @@
       ['IMS29-60736', 'AD', null, 'D', ''], ['MRA29-A736', 'AD', null, 'P', 'La lista sólo menciona JL.'],
       ['IMS29-60743', 'AT', null, 'D', ''], ['MRA29-A743', 'AT', null, 'D', ''],
       ['SE29-568', 'EX', null, 'D', 'Obligatorio con 75 mm de alza.'], ['SE29-575', 'EX', null, 'L', ''], ['BS29-577', 'EX', null, 'D', 'Necesario con llantas de 35".']] },
-    { id: 'jeep-jk', marca: 'Jeep', modelo: 'Wrangler JK', anios: '2007–2018', url: B + 'jeep/jeep-65/suspension', piezas: [
-      ['C29-166V', 'RD', null, 'D', 'Publicado con 65 y 90 mm según la versión.'],
-      ['C29-167V', 'RT', 90, 'D', 'Extra suave.'], ['C29-179V', 'RT', 65, 'D', '2 puertas.'],
-      ['GS29-718', 'AD', null, 'D', 'Vehículo publicado por Dobinsons; posición confirmada por el distribuidor.'],
-      ['GS29-719', 'AT', null, 'D', 'Vehículo publicado por Dobinsons; posición confirmada por el distribuidor.'],
-      ['C29-181V', 'EX', 90, 'P', 'Es para JK, pero falta confirmar si va delante o atrás.'],
-      ['C29-182V', 'EX', 90, 'P', 'Es para JK, pero falta confirmar si va delante o atrás. Publicado con 65 y 90 mm.']] },
+    { id: 'jeep-jk-2p', marca: 'Jeep', modelo: 'Wrangler JK 2 puertas', anios: '2007–2018', url: B + 'jeep/jeep-65/suspension',
+      excluye: [['C29-166V', 'C29-179V']], piezas: [
+      ['C29-166V', 'RD', 90, 'D', 'Extra suave. En 2 puertas sube 90 mm; su pareja trasera es C29-167V.'],
+      ['C29-167V', 'RT', 90, 'D', 'Extra suave. En 2 puertas sube 90 mm.'],
+      ['C29-179V', 'RT', 65, 'D', 'Extra suave. Su pareja delantera es C29-178V.'],
+      ['GS29-718', 'AD', null, 'D', 'Para 90 a 110 mm; también 65 mm con resortes extra suaves.'],
+      ['GS29-719', 'AT', null, 'D', 'Para 90 a 110 mm; también 65 mm con resortes extra suaves.']] },
+    { id: 'jeep-jk-4p', marca: 'Jeep', modelo: 'Wrangler JK 4 puertas', anios: '2007–2018', url: B + 'jeep/jeep-65/suspension', piezas: [
+      ['C29-166V', 'RD', 65, 'D', 'Extra suave. En 4 puertas sube 65 mm.'],
+      ['C29-182V', 'RD', 110, 'D', 'Dobinsons indica que 100 mm o más es sólo para uso fuera de camino.'],
+      ['C29-167V', 'RT', 65, 'D', 'Extra suave. En 4 puertas sube 65 mm.'],
+      ['C29-181V', 'RT', 110, 'D', 'Dobinsons indica que 100 mm o más es sólo para uso fuera de camino.'],
+      ['GS29-718', 'AD', null, 'D', 'Para 90 a 110 mm; también 65 mm con resortes extra suaves.'],
+      ['GS29-719', 'AT', null, 'D', 'Para 90 a 110 mm; también 65 mm con resortes extra suaves.']] },
     { id: 'jeep-tj', marca: 'Jeep', modelo: 'Wrangler TJ', anios: '1996–2007', url: B + 'shop/jeep-60_front_coil-spring_c29-048-detail', piezas: [
       ['C29-048', 'RD', 75, 'D', ''], ['C29-049', 'RT', null, 'P', ''], ['GS29-420', 'AD', null, 'D', ''],
       ['GS29-425S', 'AT', null, 'R', 'Un distribuidor lo publica como trasero y otro como delantero: confírmalo.']] },

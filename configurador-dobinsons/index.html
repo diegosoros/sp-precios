@@ -210,7 +210,7 @@ function avisos() {
   if (faltan.length) a.push('Falta: ' + faltan.map(k => Motor.POSICIONES[k].toLowerCase() +
     (veh.piezas.some(p => p.pos === k && L.productos[p.codigo]) ? '' : ' (no hay en tu lista para este vehículo)')).join('; ') + '.');
   for (const k of ['RD', 'AD', 'RT', 'AT']) if (pz.filter(p => p.pos === k).length > 1) a.push('Hay más de una pieza de ' + Motor.POSICIONES[k].toLowerCase() + '.');
-  if (pz.some((p, i) => pz.some((q, j) => j > i && !Motor.compatibles(p, q)))) a.push('Las piezas son para alturas distintas.');
+  if (pz.some((p, i) => pz.some((q, j) => j > i && (!Motor.compatibles(p, q) || Motor.excluidas(veh, p.codigo, q.codigo))))) a.push('Las piezas son para alturas distintas.');
   return a;
 }
 
