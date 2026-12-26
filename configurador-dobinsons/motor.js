@@ -15,8 +15,6 @@
   const cantidad = c => POR_PAR.has(c) ? 1 : /^(GS|IMS|MRA|L|UB)\d/.test(c) ? 2 : 1;
   const compatibles = (a, b) => !a || !b || a.alza == null || b.alza == null || Math.abs(a.alza - b.alza) <= TOLERANCIA;
 
-  const excluidas = (veh, a, b) => (veh.excluye || []).some(x => x.includes(a) && x.includes(b) && a !== b);
-
   function piezasConPrecio(veh, productos) { return veh.piezas.filter(p => productos[p.codigo]); }
 
   function generar(veh, productos) {
@@ -25,7 +23,7 @@
     const rds = de('RD'), rts = de('RT'), ads = de('AD'), ats = de('AT');
     const pares = [];
     for (const rd of rds) {
-      const ok = rts.filter(rt => compatibles(rd, rt) && !excluidas(veh, rd.codigo, rt.codigo));
+      const ok = rts.filter(rt => compatibles(rd, rt));
       if (ok.length) ok.forEach(rt => pares.push([rd, rt])); else pares.push([rd, null]);
     }
     if (!rds.length) rts.forEach(rt => pares.push([null, rt]));
@@ -69,6 +67,6 @@
     return { det, total: Math.round(total * 100) / 100, sinPrecio };
   }
 
-  const api = { POSICIONES, LINEAS, TOLERANCIA, linea, cantidad, compatibles, excluidas, generar, cotizar, piezasConPrecio };
+  const api = { POSICIONES, LINEAS, TOLERANCIA, linea, cantidad, compatibles, generar, cotizar, piezasConPrecio };
   if (typeof module !== 'undefined') module.exports = api; else root.Motor = api;
 })(typeof window !== 'undefined' ? window : globalThis);

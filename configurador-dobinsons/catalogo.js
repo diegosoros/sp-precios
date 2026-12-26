@@ -7,7 +7,6 @@
 // Pieza: [código, posición, alza mm | null, origen, nota]
 // Posición: RD resorte del., AD amortiguador del., RT resorte/muelle tras., AT amortiguador tras., EX complemento.
 // En amortiguadores, el alza sólo se indica cuando son exclusivos de una altura.
-// excluye: pares de códigos que la guía de Dobinsons no combina entre sí.
 (function (root) {
   const B = 'https://dobinsons.com/';
   const CATALOGO = [
@@ -134,11 +133,10 @@
       ['IMS29-60736', 'AD', null, 'D', ''], ['MRA29-A736', 'AD', null, 'P', 'La lista sólo menciona JL.'],
       ['IMS29-60743', 'AT', null, 'D', ''], ['MRA29-A743', 'AT', null, 'D', ''],
       ['SE29-568', 'EX', null, 'D', 'Obligatorio con 75 mm de alza.'], ['SE29-575', 'EX', null, 'L', ''], ['BS29-577', 'EX', null, 'D', 'Necesario con llantas de 35".']] },
-    { id: 'jeep-jk-2p', marca: 'Jeep', modelo: 'Wrangler JK 2 puertas', anios: '2007–2018', url: B + 'jeep/jeep-65/suspension',
-      excluye: [['C29-166V', 'C29-179V']], piezas: [
-      ['C29-166V', 'RD', 90, 'D', 'Extra suave. En 2 puertas sube 90 mm; su pareja trasera es C29-167V.'],
+    { id: 'jeep-jk-2p', marca: 'Jeep', modelo: 'Wrangler JK 2 puertas', anios: '2007–2018', url: B + 'jeep/jeep-65/suspension', piezas: [
+      ['C29-166V', 'RD', 90, 'D', 'Extra suave. En 2 puertas sube 90 mm.'],
       ['C29-167V', 'RT', 90, 'D', 'Extra suave. En 2 puertas sube 90 mm.'],
-      ['C29-179V', 'RT', 65, 'D', 'Extra suave. Su pareja delantera es C29-178V.'],
+      ['C29-179V', 'RT', 65, 'D', 'Extra suave. Con C29-166V sube menos atrás y la camioneta queda nivelada.'],
       ['GS29-718', 'AD', null, 'D', 'Para 90 a 110 mm; también 65 mm con resortes extra suaves.'],
       ['GS29-719', 'AT', null, 'D', 'Para 90 a 110 mm; también 65 mm con resortes extra suaves.']] },
     { id: 'jeep-jk-4p', marca: 'Jeep', modelo: 'Wrangler JK 4 puertas', anios: '2007–2018', url: B + 'jeep/jeep-65/suspension', piezas: [
