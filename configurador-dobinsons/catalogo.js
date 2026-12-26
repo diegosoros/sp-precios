@@ -109,8 +109,8 @@
     { id: 'jeep-jk', marca: 'Jeep', modelo: 'Wrangler JK', anios: '2007–2018', url: B + 'jeep/jeep-65/suspension', piezas: [
       ['C29-166V', 'RD', null, 'D', 'Publicado con 65 y 90 mm según la versión.'],
       ['C29-167V', 'RT', 90, 'D', 'Extra suave.'], ['C29-179V', 'RT', 65, 'D', '2 puertas.'],
-      ['GS29-718', 'EX', null, 'P', 'Es para JK, pero falta confirmar si va delante o atrás. Van 2 por eje.'],
-      ['GS29-719', 'EX', null, 'P', 'Es para JK, pero falta confirmar si va delante o atrás. Van 2 por eje.']] },
+      ['GS29-718', 'AD', null, 'D', 'Vehículo publicado por Dobinsons; posición confirmada por el distribuidor.'],
+      ['GS29-719', 'AT', null, 'D', 'Vehículo publicado por Dobinsons; posición confirmada por el distribuidor.']] },
     { id: 'jeep-tj', marca: 'Jeep', modelo: 'Wrangler TJ', anios: '1996–2007', url: B + 'shop/jeep-60_front_coil-spring_c29-048-detail', piezas: [
       ['C29-048', 'RD', 75, 'D', ''], ['C29-049', 'RT', null, 'P', ''], ['GS29-420', 'AD', null, 'D', '']] },
     { id: 'l200-mv', marca: 'Mitsubishi', modelo: 'L200 MV', anios: '2024+', url: B + 'mitsubishi/mits-68', piezas: [
