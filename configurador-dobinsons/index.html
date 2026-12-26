@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configurador Dobinsons</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+:root { --tinta:#1a1a2e; --gris:#5d6475; --linea:#dfe2e8; --fondo:#f0f2f5; --oro:#e8b400; --ok:#166534; --okf:#e4f5ea; --med:#1e4d8c; --medf:#e6effb; --al:#92400e; --alf:#fdf0d8; }
+* { box-sizing:border-box; margin:0; }
+body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--fondo); color:var(--tinta); line-height:1.45; }
+[hidden] { display:none !important; }
+button, select, input, textarea { font:inherit; color:inherit; }
+:focus-visible { outline:3px solid #7aa7e8; outline-offset:2px; }
+header { background:var(--tinta); color:#fff; padding:14px 20px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+header h1 { font-size:1.2rem; margin-right:auto; }
+header p { font-size:.85rem; color:#c5cad8; }
+main { max-width:1080px; margin:0 auto; padding:20px 16px 60px; display:grid; gap:18px; }
+.panel { background:#fff; border:1px solid var(--linea); border-radius:10px; padding:20px; min-width:0; }
+h2 { font-size:1.05rem; margin-bottom:10px; }
+.btn { border:1px solid var(--linea); background:#fff; border-radius:8px; padding:9px 14px; cursor:pointer; color:var(--tinta); font-weight:600; font-size:.9rem; }
+.btn:hover { background:#f5f6f9; }
+.btn.pri { background:var(--oro); border-color:var(--oro); }
+.btn.pri:hover { background:#d4a500; }
+.fila { display:flex; gap:12px; flex-wrap:wrap; align-items:end; }
+.campo { display:grid; gap:4px; font-size:.82rem; color:var(--gris); font-weight:600; flex:1 1 200px; min-width:0; }
+.campo select, .campo input, textarea { width:100%; padding:10px; border:1px solid #b9bfcc; border-radius:8px; background:#fff; font-size:1rem; font-weight:400; color:var(--tinta); }
+.zona { border:2px dashed #b9bfcc; border-radius:10px; padding:28px 16px; text-align:center; }
+.zona.encima { border-color:var(--oro); background:#fffbeb; }
+.zona p { margin:6px 0 14px; color:var(--gris); }
+textarea { min-height:110px; font-family:ui-monospace,monospace; font-size:.85rem; margin:8px 0; }
+details { margin-top:14px; } #sueltos details { margin-top:0; } summary { cursor:pointer; font-weight:600; font-size:.9rem; }
+.msj { margin-top:12px; font-size:.9rem; } .msj.err { color:#a11; }
+.nota { font-size:.85rem; color:var(--gris); margin-top:10px; }
+.sello { display:inline-block; font-size:.74rem; font-weight:700; padding:2px 8px; border-radius:5px; white-space:nowrap; }
+.sD { background:var(--okf); color:var(--ok); } .sL { background:var(--medf); color:var(--med); } .sP { background:var(--alf); color:var(--al); }
+.tabla { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:.9rem; }
+th { text-align:left; font-size:.78rem; color:var(--gris); border-bottom:2px solid var(--linea); padding:8px; }
+td { padding:10px 8px; border-bottom:1px solid var(--linea); vertical-align:top; }
+.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.cod { font-weight:700; white-space:nowrap; } .sub { font-size:.8rem; color:var(--gris); }
+.cant { width:62px; padding:5px; border:1px solid #b9bfcc; border-radius:6px; text-align:right; }
+.quitar { border:0; background:none; cursor:pointer; color:#a11; padding:4px 8px; font-size:1.1rem; }
+.total { display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:14px 8px 0; font-weight:700; }
+.total b { font-size:1.6rem; font-variant-numeric:tabular-nums; }
+.falta { background:var(--alf); color:var(--al); border-radius:8px; padding:10px 12px; font-size:.88rem; margin-top:12px; }
+.acciones { display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
+.lista { display:grid; gap:8px; margin-top:12px; }
+.conf { display:grid; grid-template-columns:1fr auto; gap:4px 16px; text-align:left; width:100%; border:1px solid var(--linea); background:#fff; border-radius:8px; padding:12px 14px; cursor:pointer; }
+.conf:hover { background:#f8f9fb; } .conf[aria-pressed=true] { border-color:var(--oro); box-shadow:0 0 0 2px var(--oro); }
+.conf .t { font-weight:700; } .conf .p { font-weight:700; font-size:1.1rem; font-variant-numeric:tabular-nums; text-align:right; }
+.conf .c { font-size:.83rem; color:var(--gris); overflow-wrap:anywhere; }
+.conf .e { text-align:right; }
+.solo-imp { display:none; }
+@media (max-width:640px) {
+  thead { display:none; }
+  #detalle tr { display:grid; grid-template-columns:1fr auto auto auto; gap:2px 6px; padding:10px 0; border-bottom:1px solid var(--linea); align-items:center; }
+  #detalle td { border:0; padding:2px 4px; } #detalle td:first-child { grid-column:1/-1; }
+}
+@media print {
+  body { background:#fff; } header, .no-imp { display:none !important; } .solo-imp { display:block; margin-bottom:14px; }
+  .panel { border:0; padding:0; } main { padding:0; max-width:none; } .cant { border:0; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Configurador Dobinsons</h1>
+  <p id="estado"></p>
+  <button class="btn" id="cambiar" hidden>Cambiar lista</button>
+</header>
+<main>
+  <section class="panel no-imp" id="carga">
+    <h2>Carga tu lista de precios</h2>
+    <div class="zona" id="zona">
+      <strong>Arrastra aquí el PDF o CSV</strong>
+      <p>La lista se lee y se guarda sólo en este navegador; no se sube a ningún servidor.</p>
+      <button class="btn pri" id="elegir">Elegir archivo</button>
+      <input type="file" id="archivo" accept=".pdf,.csv,.txt,.tsv" hidden>
+    </div>
+    <details>
+      <summary>O pega los productos</summary>
+      <label for="pegado" class="nota" style="display:block">Un producto por línea: código, descripción, precio. También funciona copiando celdas de Excel.</label>
+      <textarea id="pegado" placeholder="C59-302, Par de resortes delanteros Hilux, 1000.00"></textarea>
+      <button class="btn" id="usarPegado">Usar estos productos</button>
+    </details>
+    <p class="msj" id="msj" role="status"></p>
+  </section>
+
+  <section class="panel no-imp" id="elige" hidden>
+    <div class="fila">
+      <label class="campo">Vehículo<select id="veh"></select></label>
+      <label class="campo">Precio<select id="tipo"></select></label>
+    </div>
+    <p class="nota" id="vehNota"></p>
+  </section>
+
+  <section class="panel" id="actual" hidden>
+    <div class="solo-imp"><h1 id="impTit"></h1><p id="impSub"></p></div>
+    <h2 class="no-imp">Configuración</h2>
+    <div class="tabla"><table>
+      <thead><tr><th>Pieza</th><th class="n">Cantidad</th><th class="n">Precio unitario</th><th class="n">Importe</th><th class="no-imp"></th></tr></thead>
+      <tbody id="detalle"></tbody>
+    </table></div>
+    <div class="total"><span>Total</span><b id="total"></b></div>
+    <div class="falta no-imp" id="falta" hidden></div>
+    <div class="fila no-imp" style="margin-top:16px">
+      <label class="campo">Agregar o cambiar pieza<select id="agregar"></select></label>
+      <button class="btn" id="btnAgregar">Agregar</button>
+    </div>
+    <div class="acciones no-imp">
+      <button class="btn pri" id="imprimir">Imprimir o guardar PDF</button>
+      <button class="btn" id="copiar">Copiar texto</button>
+    </div>
+    <p class="nota no-imp" id="copiado" role="status"></p>
+  </section>
+
+  <section class="panel no-imp" id="opciones" hidden>
+    <h2 id="opTit"></h2>
+    <p class="nota"><span class="sello sD">Dobinsons</span> publicado por Dobinsons para ese vehículo. <span class="sello sL">Tu lista</span> según la descripción de tu lista. <span class="sello sP">Por confirmar</span> verifícalo antes de vender.</p>
+    <div class="lista" id="lista"></div>
+  </section>
+
+  <section class="panel no-imp" id="sueltos" hidden>
+    <details><summary id="sueltosTit"></summary><div class="tabla"><table><tbody id="sueltosLista"></tbody></table></div></details>
+  </section>
+</main>
+<script src="lista.js"></script>
+<script src="catalogo.js"></script>
+<script src="motor.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const CLAVE = 'dobinsons_lista_v1';
+const ORIGEN = { D: 'Dobinsons', L: 'Tu lista', P: 'Por confirmar' };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const mxn = n => n == null ? 'Sin precio' : '$' + n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+let L = null, veh = null, confs = [], renglones = [], elegida = -1;
+
+if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+function mensaje(t, err) { $('msj').textContent = t; $('msj').className = 'msj' + (err ? ' err' : ''); }
+
+function usarLista(r, nombre) {
+  const n = Object.keys(r.productos).length;
+  if (!n) return mensaje('No encontré productos con código Dobinsons y precio. Revisa el archivo.', true);
+  L = { etiquetas: r.etiquetas, productos: r.productos, nombre };
+  try { localStorage.setItem(CLAVE, JSON.stringify(L)); } catch (e) { /* sin almacenamiento: funciona hasta cerrar */ }
+  const avisos = [];
+  if (r.repetidos.length) avisos.push('Códigos repetidos (se usó el último precio): ' + r.repetidos.join(', ') + '.');
+  if (r.ignoradas && r.ignoradas.length) avisos.push('Líneas que no se pudieron leer: ' + r.ignoradas.length + '.');
+  mensaje(avisos.join(' '));
+  iniciar(avisos.length > 0);
+}
+
+async function leerArchivo(f) {
+  if (!f) return;
+  mensaje('Leyendo ' + f.name + '…');
+  try {
+    if (/\.pdf$/i.test(f.name)) {
+      if (!window.pdfjsLib) throw new Error('No se pudo cargar el lector de PDF. Revisa tu conexión a internet o usa CSV.');
+      usarLista(await Lista.leerPDF(pdfjsLib, new Uint8Array(await f.arrayBuffer())), f.name);
+    } else usarLista(Lista.leerTexto(await f.text()), f.name);
+  } catch (e) { mensaje('No se pudo leer el archivo. ' + e.message, true); }
+}
+
+function iniciar(dejarCarga) {
+  $('carga').hidden = !dejarCarga; $('cambiar').hidden = false;
+  $('estado').textContent = 'Productos cargados: ' + Object.keys(L.productos).length;
+  $('tipo').innerHTML = L.etiquetas.map((e, i) => `<option value="${i}">${esc(e)}</option>`).join('');
+  const disp = CATALOGO.filter(v => Motor.piezasConPrecio(v, L.productos).length);
+  const marcas = [...new Set(disp.map(v => v.marca))].sort();
+  $('veh').innerHTML = '<option value="">Elige un vehículo</option>' + marcas.map(m => `<optgroup label="${esc(m)}">` +
+    disp.filter(v => v.marca === m).map(v => `<option value="${v.id}">${esc(v.modelo)} (${esc(v.anios)})</option>`).join('') + '</optgroup>').join('');
+  $('elige').hidden = false;
+  const usados = new Set(CATALOGO.flatMap(v => v.piezas.map(p => p.codigo)));
+  const libres = Object.values(L.productos).filter(p => !usados.has(p.sku));
+  $('sueltos').hidden = !libres.length;
+  $('sueltosTit').textContent = `Códigos sin vehículo asignado (${libres.length})`;
+  $('sueltosLista').innerHTML = libres.map(p => `<tr><td class="cod">${esc(p.sku)}</td><td>${esc(p.desc)}</td></tr>`).join('');
+  elegirVehiculo('');
+}
+
+function elegirVehiculo(id) {
+  veh = CATALOGO.find(v => v.id === id) || null;
+  $('veh').value = id;
+  $('actual').hidden = $('opciones').hidden = !veh;
+  $('vehNota').innerHTML = veh ? (veh.nota ? esc(veh.nota) + ' ' : '') + `<a href="${esc(veh.url)}" target="_blank" rel="noopener">Ver en dobinsons.com</a>` : '';
+  if (!veh) return;
+  confs = Motor.generar(veh, L.productos);
+  const tot = c => Motor.cotizar(aRenglones(c), L.productos, 0).total;
+  confs.sort((a, b) => a.faltan.length - b.faltan.length || tot(a) - tot(b));
+  const uso = new Set(veh.piezas.map(p => p.codigo));
+  const opt = c => `<option value="${esc(c)}">${esc(c)} · ${esc((L.productos[c].desc || '').slice(0, 70))}</option>`;
+  $('agregar').innerHTML = Object.entries(Motor.POSICIONES).map(([k, t]) => {
+    const p = veh.piezas.filter(x => x.pos === k && L.productos[x.codigo]);
+    return p.length ? `<optgroup label="${t}">${p.map(x => opt(x.codigo)).join('')}</optgroup>` : '';
+  }).join('') + '<optgroup label="Otros vehículos (verifica compatibilidad)">' + Object.keys(L.productos).filter(c => !uso.has(c)).map(opt).join('') + '</optgroup>';
+  cargarConf(confs.length ? 0 : -1);
+}
+
+const aRenglones = c => c.piezas.map(p => ({ codigo: p.codigo, cant: Motor.cantidad(p.codigo) }));
+function cargarConf(i) { elegida = i; renglones = i < 0 ? [] : aRenglones(confs[i]); pintar(); }
+const pieza = c => veh.piezas.find(p => p.codigo === c) || { pos: null, origen: 'P', nota: 'No está asignada a este vehículo.', alza: null };
+
+function avisos() {
+  const pz = renglones.map(r => pieza(r.codigo)), a = [];
+  const faltan = ['RD', 'AD', 'RT', 'AT'].filter(k => !pz.some(p => p.pos === k));
+  if (faltan.length) a.push('Falta: ' + faltan.map(k => Motor.POSICIONES[k].toLowerCase() +
+    (veh.piezas.some(p => p.pos === k && L.productos[p.codigo]) ? '' : ' (no hay en tu lista para este vehículo)')).join('; ') + '.');
+  for (const k of ['RD', 'AD', 'RT', 'AT']) if (pz.filter(p => p.pos === k).length > 1) a.push('Hay más de una pieza de ' + Motor.POSICIONES[k].toLowerCase() + '.');
+  if (pz.some((p, i) => pz.some((q, j) => j > i && !Motor.compatibles(p, q)))) a.push('Las piezas son para alturas distintas.');
+  return a;
+}
+
+function pintar() {
+  const ip = +$('tipo').value, c = Motor.cotizar(renglones, L.productos, ip);
+  $('detalle').innerHTML = c.det.map((r, i) => {
+    const p = pieza(r.codigo), d = L.productos[r.codigo];
+    return `<tr><td><span class="cod">${esc(r.codigo)}</span> <span class="sub">${esc(d.sp)}</span>
+      <span class="sello s${p.origen} no-imp">${ORIGEN[p.origen]}</span>
+      <div>${esc(p.pos ? Motor.POSICIONES[p.pos] : 'Otra pieza')}${p.alza != null ? ` · alza ${p.alza} mm` : ''}</div>
+      <div class="sub">${esc(d.desc)}</div>${p.nota ? `<div class="sub no-imp">${esc(p.nota)}</div>` : ''}</td>
+      <td class="n"><input class="cant" type="number" min="1" max="99" value="${r.cant}" data-i="${i}" aria-label="Cantidad de ${esc(r.codigo)}"></td>
+      <td class="n">${mxn(r.unit)}</td><td class="n"><strong>${mxn(r.sub)}</strong></td>
+      <td class="no-imp"><button class="quitar" data-q="${i}" aria-label="Quitar ${esc(r.codigo)}">×</button></td></tr>`;
+  }).join('') || '<tr><td colspan="5">Agrega piezas para armar la configuración.</td></tr>';
+  $('total').textContent = mxn(c.total);
+  const av = avisos(); $('falta').hidden = !av.length; $('falta').textContent = av.join(' ');
+  $('impTit').textContent = 'Suspensión Dobinsons · ' + veh.marca + ' ' + veh.modelo + ' (' + veh.anios + ')';
+  $('impSub').textContent = new Date().toLocaleDateString('es-MX', { dateStyle: 'long' });
+  $('copiado').textContent = '';
+  $('opTit').textContent = `${confs.length} ${confs.length === 1 ? 'configuración' : 'configuraciones'} para ${veh.modelo}`;
+  $('lista').innerHTML = confs.map((k, i) => {
+    const t = Motor.cotizar(aRenglones(k), L.productos, ip).total, s = k.verificada ? 'D' : k.piezas.some(p => p.origen === 'P') ? 'P' : 'L';
+    const alza = (k.piezas.find(p => p.pos === 'RD') || k.piezas.find(p => p.pos === 'RT') || {}).alza;
+    return `<button class="conf" data-c="${i}" aria-pressed="${i === elegida}"><span class="t">${Motor.LINEAS[k.linea] || 'Sólo resortes'}${alza != null ? ` · ${alza} mm` : ''}</span>
+      <span class="p">${mxn(t)}</span><span class="c">${k.piezas.map(p => esc(p.codigo)).join(' + ')}</span>
+      <span class="e"><span class="sello s${s}">${ORIGEN[s]}</span>${k.faltan.length ? ' <span class="sello sP">Parcial</span>' : ''}</span></button>`;
+  }).join('') || '<p>Tu lista sólo tiene complementos para este vehículo.</p>';
+}
+
+function texto() {
+  const c = Motor.cotizar(renglones, L.productos, +$('tipo').value);
+  return [$('impTit').textContent, '', ...c.det.map(r => `${r.cant} x ${r.codigo} ${pieza(r.codigo).pos ? Motor.POSICIONES[pieza(r.codigo).pos] : L.productos[r.codigo].desc}: ${mxn(r.unit)} c/u = ${mxn(r.sub)}`), '', 'TOTAL: ' + mxn(c.total)].join('\n');
+}
+
+$('elegir').onclick = () => $('archivo').click();
+$('archivo').onchange = e => { leerArchivo(e.target.files[0]); e.target.value = ''; };
+$('zona').ondragover = e => { e.preventDefault(); $('zona').classList.add('encima'); };
+$('zona').ondragleave = () => $('zona').classList.remove('encima');
+$('zona').ondrop = e => { e.preventDefault(); $('zona').classList.remove('encima'); leerArchivo(e.dataTransfer.files[0]); };
+$('usarPegado').onclick = () => usarLista(Lista.leerTexto($('pegado').value), 'Pegado');
+$('cambiar').onclick = () => { $('carga').hidden = !$('carga').hidden; };
+$('veh').onchange = e => elegirVehiculo(e.target.value);
+$('tipo').onchange = () => { if (veh) pintar(); };
+$('lista').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { cargarConf(+b.dataset.c); $('actual').scrollIntoView({ block: 'start' }); } };
+$('detalle').onchange = e => { if (e.target.dataset.i) { renglones[+e.target.dataset.i].cant = Math.min(99, Math.max(1, Math.round(+e.target.value) || 1)); elegida = -1; pintar(); } };
+$('detalle').onclick = e => { if (e.target.dataset.q) { renglones.splice(+e.target.dataset.q, 1); elegida = -1; pintar(); } };
+$('btnAgregar').onclick = () => {
+  const c = $('agregar').value; if (!c) return;
+  const pos = pieza(c).pos;
+  // Una pieza principal reemplaza a la que ya ocupa su posición; los complementos se suman.
+  if (pos && pos !== 'EX') renglones = renglones.filter(r => pieza(r.codigo).pos !== pos);
+  if (!renglones.some(r => r.codigo === c)) renglones.push({ codigo: c, cant: Motor.cantidad(c) });
+  elegida = -1; pintar();
+};
+$('imprimir').onclick = () => print();
+$('copiar').onclick = async () => {
+  try { await navigator.clipboard.writeText(texto()); $('copiado').textContent = 'Copiado.'; }
+  catch (e) { $('copiado').textContent = 'El navegador no permitió copiar. Usa Imprimir.'; }
+};
+
+let previa = null;
+try { previa = JSON.parse(localStorage.getItem(CLAVE)); } catch (e) { /* ignorar */ }
+L = previa && previa.productos ? previa : (window.LISTA_INICIAL || null);
+if (L) iniciar(false);
+</script>
+</body>
+</html>
