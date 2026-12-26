@@ -146,9 +146,12 @@
       ['C29-181V', 'RT', 110, 'D', 'Dobinsons indica que 100 mm o más es sólo para uso fuera de camino.'],
       ['GS29-718', 'AD', null, 'D', 'Para 90 a 110 mm; también 65 mm con resortes extra suaves.'],
       ['GS29-719', 'AT', null, 'D', 'Para 90 a 110 mm; también 65 mm con resortes extra suaves.']] },
+    { id: 'jeep-xj', marca: 'Jeep', modelo: 'Cherokee XJ', anios: '1984–2001', url: B + 'shop/jeep-51_front_shock-absorber_gs29-420-detail', piezas: [
+      ['GS29-420', 'AD', null, 'D', ''],
+      ['GS29-425S', 'AT', null, 'R', 'La guía 4x4 pide GS29-425 (sin S); un distribuidor publica la versión S para XJ.']] },
     { id: 'jeep-tj', marca: 'Jeep', modelo: 'Wrangler TJ', anios: '1996–2007', url: B + 'shop/jeep-60_front_coil-spring_c29-048-detail', piezas: [
       ['C29-048', 'RD', 75, 'D', ''], ['C29-049', 'RT', null, 'P', ''], ['GS29-420', 'AD', null, 'D', ''],
-      ['GS29-425S', 'AT', null, 'R', 'Un distribuidor lo publica como trasero y otro como delantero: confírmalo.']] },
+      ['GS29-425S', 'AT', null, 'R', 'En la guía 4x4 el GS29-425 (sin S) es trasero en Cherokee XJ. Falta ver la página de TJ.']] },
     { id: 'l200-mv', marca: 'Mitsubishi', modelo: 'L200 MV', anios: '2024+', url: B + 'mitsubishi/mits-68', piezas: [
       ['C43-330', 'RD', 75, 'D', ''],
       ['GS43-806', 'AD', null, 'D', ''], ['IMS43-50806', 'AD', null, 'L', ''], ['MRA43-A806', 'AD', null, 'D', ''],
