@@ -63,7 +63,7 @@
       nota: 'Versiones 4x4 con tope delantero montado en el amortiguador.', piezas: [
       ['C19-510', 'RD', 45, 'D', ''], ['C19-512', 'RD', 45, 'D', '40–70 kg de carga extra.'],
       ['GS19-094', 'AD', null, 'D', ''], ['MRA19-A094', 'AD', null, 'D', ''],
-      ['L19-135-RP', 'RT', 60, 'D', 'Parabólico 3+1. Se cotiza como precio por PAR: confírmalo; si es por pieza, cambia la cantidad a 2.'],
+      ['L19-135-RP', 'RT', 60, 'D', 'Parabólico 3+1. Precio por par.'],
       ['GS19-081T', 'AT', null, 'D', ''], ['IMS19-50081T', 'AT', null, 'D', ''], ['MRA19-A081T', 'AT', null, 'D', ''],
       ['UCA19-004', 'EX', null, 'L', ''], ['UB59-453-2K', 'EX', null, 'L', 'Contiene 2 pernos en U.']] },
     { id: 'ranger-px1', marca: 'Ford', modelo: 'Ranger PX1–PX2 / T6', anios: '2011–06/2018', url: B + 'ford/ford-69/suspension',
@@ -71,7 +71,7 @@
       ['C19-458', 'RD', 75, 'D', '4x4 motor 3.2 L, 0–50 kg.'],
       ['C19-420', 'RD', 40, 'D', 'Publicado para 4x2 High-Rider.'], ['C19-422', 'RD', 40, 'D', 'Publicado para 4x2 High-Rider, 50–90 kg.'],
       ['GS19-092', 'AD', null, 'D', ''], ['IMS19-50092', 'AD', null, 'L', ''], ['MRA19-A092', 'AD', null, 'D', ''],
-      ['L19-135-RP', 'RT', 60, 'D', 'Parabólico 3+1. Se cotiza como precio por PAR: confírmalo; si es por pieza, cambia la cantidad a 2.'],
+      ['L19-135-RP', 'RT', 60, 'D', 'Parabólico 3+1. Precio por par.'],
       ['GS19-081T', 'AT', null, 'D', ''], ['IMS19-50081T', 'AT', null, 'D', ''], ['MRA19-A081T', 'AT', null, 'D', ''],
       ['UCA19-004', 'EX', null, 'D', 'Dobinsons lo exige con más de 50 mm de alza.'], ['UB59-453-2K', 'EX', null, 'L', 'Contiene 2 pernos en U.']] },
     { id: 'ranger-ng', marca: 'Ford', modelo: 'Ranger Next Gen', anios: '2022+', url: B + 'ford/ford-81/suspension', piezas: [

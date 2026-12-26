@@ -10,7 +10,7 @@
 
   const linea = c => (/^(GS|IMS|MRA)/.exec(c) || [])[1] || '';
   // Resortes se venden por par; amortiguadores y muelles, por pieza (2 por eje).
-  // Excepción: el precio de L19-135-RP en la lista corresponde, por su monto, al par (por confirmar).
+  // Excepción: el precio de L19-135-RP en la lista es por par.
   const POR_PAR = new Set(['L19-135-RP']);
   const cantidad = c => POR_PAR.has(c) ? 1 : /^(GS|IMS|MRA|L)\d/.test(c) ? 2 : 1;
   const compatibles = (a, b) => !a || !b || a.alza == null || b.alza == null || Math.abs(a.alza - b.alza) <= TOLERANCIA;

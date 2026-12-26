@@ -14,6 +14,6 @@ Arma configuraciones de suspensión Dobinsons por vehículo, con precio individu
 - `motor.js`: combinaciones, cantidades y totales.
 
 ## Criterios
-- Resortes: precio por par (cantidad 1). Amortiguadores y muelles: precio por pieza (cantidad 2). `L19-135-RP` se toma como precio por par, por confirmar.
+- Resortes: precio por par (cantidad 1). Amortiguadores y muelles: precio por pieza (cantidad 2). `L19-135-RP` es la excepción: su precio es por par.
 - No se combinan piezas cuya alza publicada difiera en más de 25 mm.
 - dobinsons.com bloquea la lectura automática, así que el catálogo no se actualiza solo.
