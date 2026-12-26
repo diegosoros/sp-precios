@@ -33,7 +33,7 @@ details { margin-top:14px; } #sueltos details { margin-top:0; } summary { cursor
 .msj { margin-top:12px; font-size:.9rem; } .msj.err { color:#a11; }
 .nota { font-size:.85rem; color:var(--gris); margin-top:10px; }
 .sello { display:inline-block; font-size:.74rem; font-weight:700; padding:2px 8px; border-radius:5px; white-space:nowrap; }
-.sD { background:var(--okf); color:var(--ok); } .sL { background:var(--medf); color:var(--med); } .sP { background:var(--alf); color:var(--al); }
+.sD { background:var(--okf); color:var(--ok); } .sL { background:var(--medf); color:var(--med); } .sR { background:#efe9fa; color:#5b3a98; } .sP { background:var(--alf); color:var(--al); }
 .tabla { overflow-x:auto; }
 table { width:100%; border-collapse:collapse; font-size:.9rem; }
 th { text-align:left; font-size:.78rem; color:var(--gris); border-bottom:2px solid var(--linea); padding:8px; }
@@ -118,7 +118,7 @@ td { padding:10px 8px; border-bottom:1px solid var(--linea); vertical-align:top;
 
   <section class="panel no-imp" id="opciones" hidden>
     <h2 id="opTit"></h2>
-    <p class="nota"><span class="sello sD">Dobinsons</span> publicado por Dobinsons para ese vehículo. <span class="sello sL">Tu lista</span> según la descripción de tu lista. <span class="sello sP">Por confirmar</span> verifícalo antes de vender.</p>
+    <p class="nota"><span class="sello sD">Dobinsons</span> publicado por Dobinsons para ese vehículo. <span class="sello sR">Distribuidor</span> publicado por vendedores de la marca. <span class="sello sL">Tu lista</span> según la descripción de tu lista. <span class="sello sP">Por confirmar</span> verifícalo antes de vender.</p>
     <div class="lista" id="lista"></div>
   </section>
 
@@ -133,7 +133,7 @@ td { padding:10px 8px; border-bottom:1px solid var(--linea); vertical-align:top;
 'use strict';
 const $ = id => document.getElementById(id);
 const CLAVE = 'dobinsons_lista_v1';
-const ORIGEN = { D: 'Dobinsons', L: 'Tu lista', P: 'Por confirmar' };
+const ORIGEN = { D: 'Dobinsons', R: 'Distribuidor', L: 'Tu lista', P: 'Por confirmar' };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 const mxn = n => n == null ? 'Sin precio' : '$' + n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 let L = null, veh = null, confs = [], renglones = [], elegida = -1;
@@ -233,7 +233,7 @@ function pintar() {
   $('copiado').textContent = '';
   $('opTit').textContent = `${confs.length} ${confs.length === 1 ? 'configuración' : 'configuraciones'} para ${veh.modelo}`;
   $('lista').innerHTML = confs.map((k, i) => {
-    const t = Motor.cotizar(aRenglones(k), L.productos, ip).total, s = k.verificada ? 'D' : k.piezas.some(p => p.origen === 'P') ? 'P' : 'L';
+    const t = Motor.cotizar(aRenglones(k), L.productos, ip).total, s = k.verificada ? 'D' : ['P', 'L', 'R'].find(o => k.piezas.some(p => p.origen === o));
     const alza = (k.piezas.find(p => p.pos === 'RD') || k.piezas.find(p => p.pos === 'RT') || {}).alza;
     return `<button class="conf" data-c="${i}" aria-pressed="${i === elegida}"><span class="t">${Motor.LINEAS[k.linea] || 'Sólo resortes'}${alza != null ? ` · ${alza} mm` : ''}</span>
       <span class="p">${mxn(t)}</span><span class="c">${k.piezas.map(p => esc(p.codigo)).join(' + ')}</span>

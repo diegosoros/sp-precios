@@ -26,7 +26,7 @@
       const ok = rts.filter(rt => compatibles(rd, rt));
       if (ok.length) ok.forEach(rt => pares.push([rd, rt])); else pares.push([rd, null]);
     }
-    for (const rt of rts) if (!pares.some(p => p[1] === rt)) pares.push([null, rt]);
+    if (!rds.length) rts.forEach(rt => pares.push([null, rt]));
     if (!pares.length) pares.push([null, null]);
 
     const out = [];

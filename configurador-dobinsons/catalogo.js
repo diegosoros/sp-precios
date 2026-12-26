@@ -1,6 +1,7 @@
 // Compatibilidad pieza → vehículo. SIN PRECIOS: este archivo es público; los precios se cargan en el navegador.
 // Origen de cada dato:
 //   D = publicado por Dobinsons para ese vehículo (páginas de dobinsons.com indexadas, dic-2026)
+//   R = publicado por distribuidores de Dobinsons, no confirmado en dobinsons.com
 //   L = según la descripción de la lista de precios, no confirmado en dobinsons.com
 //   P = por confirmar (la compatibilidad o la posición es una inferencia)
 // Pieza: [código, posición, alza mm | null, origen, nota]
@@ -17,23 +18,33 @@
       ['GS59-228', 'AD', null, 'D', ''], ['IMS59-50220', 'AD', null, 'L', ''], ['MRA59-A220', 'AD', null, 'L', ''],
       ['IMS59-50700', 'AD', null, 'P', 'En dobinsons.com sólo se localizó para la versión 4x2.'],
       ['GS59-229', 'AT', null, 'D', ''], ['IMS59-50229', 'AT', null, 'D', ''], ['MRA59-A229', 'AT', null, 'D', ''],
-      ['UB59-453-2K', 'EX', null, 'L', 'Contiene 2 pernos en U.'], ['DD59-527K', 'EX', null, 'P', '']] },
+      ['UB59-453-2K', 'EX', null, 'L', 'Contiene 2 pernos en U.'], ['DD59-527K', 'EX', null, 'P', ''],
+      ['QR59-552K', 'RT', 32, 'L', 'Bloques de 1.25" que van bajo el muelle original; no incluye muelle.'],
+      ['UB59-437K', 'EX', null, 'R', 'Para muelles Dobinsons de paquete grueso. Confirma cuántos pernos trae el kit.']] },
     { id: 'hilux-n70', marca: 'Toyota', modelo: 'Hilux Vigo N70', anios: '2005–2015', url: B + 'toyota/toy-84/kits?id=20', piezas: [
       ['C59-302', 'RD', 50, 'D', ''], ['C59-352', 'RD', 75, 'D', ''],
       ['GS59-220', 'AD', null, 'D', 'Recorrido largo: Dobinsons pide bajar el diferencial.'], ['IMS59-50220', 'AD', null, 'L', 'Recorrido largo: Dobinsons pide bajar el diferencial.'], ['MRA59-A220', 'AD', null, 'L', ''],
       ['GS59-229', 'AT', null, 'L', ''], ['IMS59-50229', 'AT', null, 'L', ''], ['MRA59-A229', 'AT', null, 'L', ''],
-      ['UCA59-003K', 'EX', null, 'L', ''], ['DD59-527K', 'EX', null, 'P', ''], ['UB59-453-2K', 'EX', null, 'L', 'Contiene 2 pernos en U.']] },
+      ['UCA59-003K', 'EX', null, 'L', ''], ['DD59-527K', 'EX', null, 'P', ''], ['UB59-453-2K', 'EX', null, 'L', 'Contiene 2 pernos en U.'],
+      ['GS59-649', 'AT', null, 'R', 'Opción confort.'],
+      ['MRA59-A649', 'AT', null, 'R', 'Para 0 a 50 mm de alza.'],
+      ['QR59-552K', 'RT', 32, 'L', 'Bloques de 1.25" que van bajo el muelle original; no incluye muelle.'],
+      ['UB59-437K', 'EX', null, 'R', 'Para muelles Dobinsons de paquete grueso. Confirma cuántos pernos trae el kit.']] },
     { id: 'tacoma-3', marca: 'Toyota', modelo: 'Tacoma 3ª gen', anios: '2016–2023', url: B + 'toyota/toy-121/suspension', piezas: [
       ['C59-352', 'RD', 75, 'D', 'Dobinsons lo publica como 50 mm y como 75 mm según la página.'], ['C59-448', 'RD', 75, 'D', ''],
       ['GS59-220', 'AD', null, 'D', 'Recorrido largo: Dobinsons pide bajar el diferencial.'], ['IMS59-50220', 'AD', null, 'D', 'Recorrido largo: Dobinsons pide bajar el diferencial.'], ['MRA59-A220', 'AD', null, 'D', ''],
       ['L59-111-R', 'RT', 55, 'D', 'Trabajo pesado: 280 kg de carga constante.'],
       ['GS59-940', 'AT', null, 'D', ''], ['IMS59-50941', 'AT', 75, 'L', ''], ['MRA59-A940', 'AT', null, 'D', ''],
-      ['DD59-527K', 'EX', null, 'P', ''], ['PB59-1101K', 'EX', null, 'L', '']] },
+      ['DD59-527K', 'EX', null, 'P', ''], ['PB59-1101K', 'EX', null, 'L', ''],
+      ['QR59-552K', 'RT', 32, 'R', 'Bloques de 1.25" que van bajo el muelle original; no incluye muelle.'],
+      ['UB59-437K', 'EX', null, 'R', 'Para muelles Dobinsons de paquete grueso. Confirma cuántos pernos trae el kit.']] },
     { id: 'tacoma-2', marca: 'Toyota', modelo: 'Tacoma 2ª gen', anios: '2005–2015', url: B + 'toyota/toy-103/suspension', piezas: [
       ['C59-302', 'RD', 50, 'D', 'Publicado con 40 y 50 mm según la página.'], ['C59-352', 'RD', 75, 'L', ''], ['C59-448', 'RD', 75, 'P', 'La lista dice "Tacoma" sin generación.'],
       ['GS59-221', 'AD', null, 'D', ''], ['L59-111-R', 'RT', 55, 'D', 'Trabajo pesado: 280 kg de carga constante.'],
       ['GS59-940', 'AT', null, 'D', ''], ['MRA59-A940', 'AT', null, 'D', ''], ['MRA59-A941', 'AT', null, 'L', ''],
-      ['UCA59-003K', 'EX', null, 'L', ''], ['DD59-527K', 'EX', null, 'P', '']] },
+      ['UCA59-003K', 'EX', null, 'L', ''], ['DD59-527K', 'EX', null, 'P', ''],
+      ['QR59-552K', 'RT', 32, 'R', 'Bloques de 1.25" que van bajo el muelle original; no incluye muelle.'],
+      ['UB59-437K', 'EX', null, 'R', 'Para muelles Dobinsons de paquete grueso. Confirma cuántos pernos trae el kit.']] },
     { id: '4runner-5', marca: 'Toyota', modelo: '4Runner 5ª gen', anios: '2009–2024', url: B + 'toyota/toy-101/suspension', piezas: [
       ['C59-325', 'RT', 50, 'D', ''], ['C59-675V', 'RT', 60, 'D', 'Tasa variable, opción confort.'],
       ['IMS59-50574', 'AD', null, 'L', ''], ['MRA59-A574', 'AD', null, 'L', ''],
@@ -58,14 +69,29 @@
     { id: 'tundra-k70', marca: 'Toyota', modelo: 'Tundra K70', anios: '2022+', url: B + 'toyota/toy-135/suspension', piezas: [
       ['C59-841V', 'RT', null, 'L', '']] },
     { id: 'tundra-1', marca: 'Toyota', modelo: 'Tundra 1ª gen', anios: '2000–2006', url: B + 'toyota/toy-132/suspension', piezas: [
-      ['C59-302', 'RD', null, 'D', ''], ['GS59-940', 'AT', null, 'L', '']] },
+      ['C59-302', 'RD', null, 'D', ''], ['GS59-940', 'AT', null, 'L', ''],
+      ['QR59-552K', 'RT', 32, 'R', 'Bloques de 1.25" que van bajo el muelle original; no incluye muelle.']] },
+    { id: 'tacoma-1', marca: 'Toyota', modelo: 'Tacoma 1ª gen', anios: '1998–2004', url: 'https://exitoffroad.com/product/dobinsons-rear-shocks-for-toyota-tacoma-1998-to-2004/', piezas: [
+      ['GS59-649', 'AT', null, 'R', 'Opción confort.'],
+      ['MRA59-A649', 'AT', null, 'R', 'Para 0 a 50 mm de alza.'],
+      ['GS59-229', 'AT', null, 'L', ''], ['IMS59-50229', 'AT', null, 'L', ''],
+      ['QR59-552K', 'RT', 32, 'R', 'Bloques de 1.25" que van bajo el muelle original; no incluye muelle.']] },
+    { id: 'lc70', marca: 'Toyota', modelo: 'Land Cruiser 70', anios: '1985–1999', url: B + 'toyota/toy-57/suspension', piezas: [
+      ['GS59-649', 'AT', null, 'D', '']] },
+    { id: 'explorer', marca: 'Ford', modelo: 'Explorer U502', anios: '2012–2019', url: B + 'shop/ford-66_front_coil-spring_c19-438-detail', piezas: [
+      ['C19-438', 'RD', 50, 'D', '']] },
+    { id: 'mondeo', marca: 'Ford', modelo: 'Mondeo', anios: '1995–1998', url: B + 'catalogues', piezas: [
+      ['C19-211', 'RT', null, 'P', 'Vehículo según el catálogo de resortes; versión y posición por confirmar.']] },
+    { id: 'pajero-v7', marca: 'Mitsubishi', modelo: 'Pajero / Montero V7', anios: '2000+', url: B + 'mitsubishi/mits-56/suspension', piezas: [
+      ['C43-126', 'RD', 40, 'D', 'Hasta 100 kg de carga extra.']] },
     { id: 'ranger-px3', marca: 'Ford', modelo: 'Ranger PX3 / T7', anios: '06/2018–2022', url: B + 'ford/ford-67/suspension',
       nota: 'Versiones 4x4 con tope delantero montado en el amortiguador.', piezas: [
       ['C19-510', 'RD', 45, 'D', ''], ['C19-512', 'RD', 45, 'D', '40–70 kg de carga extra.'],
       ['GS19-094', 'AD', null, 'D', ''], ['MRA19-A094', 'AD', null, 'D', ''],
       ['L19-135-RP', 'RT', 60, 'D', 'Parabólico 3+1. Precio por par.'],
       ['GS19-081T', 'AT', null, 'D', ''], ['IMS19-50081T', 'AT', null, 'D', ''], ['MRA19-A081T', 'AT', null, 'D', ''],
-      ['UCA19-004', 'EX', null, 'L', ''], ['UB59-453-2K', 'EX', null, 'L', 'Contiene 2 pernos en U.']] },
+      ['UCA19-004', 'EX', null, 'L', ''], ['UB59-453-2K', 'EX', null, 'L', 'Contiene 2 pernos en U.'],
+      ['C19-516', 'RD', 75, 'R', 'Sin carga extra. No es para Ranger de EUA.']] },
     { id: 'ranger-px1', marca: 'Ford', modelo: 'Ranger PX1–PX2 / T6', anios: '2011–06/2018', url: B + 'ford/ford-69/suspension',
       nota: 'Versiones con tope delantero montado en el chasis.', piezas: [
       ['C19-458', 'RD', 75, 'D', '4x4 motor 3.2 L, 0–50 kg.'],
@@ -89,7 +115,8 @@
       ['C19-566', 'RD', null, 'D', '4 puertas 2.7 L.'], ['C19-565V', 'RT', null, 'D', '50–100 kg de carga constante.'],
       ['IMS19-50098', 'AD', null, 'L', ''], ['IMS19-50099', 'AT', null, 'D', '']] },
     { id: 'f150', marca: 'Ford', modelo: 'F-150', anios: '2014–2020', url: B + 'ford/ford-74/suspension', piezas: [
-      ['GS19-042', 'AD', null, 'D', '']] },
+      ['GS19-042', 'AD', null, 'D', ''],
+      ['C19-348', 'RD', 60, 'R', 'Motor V8 gasolina, carga original. Los años varían según el vendedor (2014-2018 o 2014-2022).']] },
     { id: 'bt50', marca: 'Mazda', modelo: 'BT-50 UP/UR', anios: '2011–2020', url: B + 'mazda/maz-54/suspension', piezas: [
       ['C19-458', 'RD', 75, 'L', '0–50 kg.'], ['GS19-092', 'AD', null, 'D', ''], ['IMS19-50092', 'AD', null, 'L', ''],
       ['GS19-081T', 'AT', null, 'D', ''], ['IMS19-50081T', 'AT', null, 'D', ''], ['MRA19-A081T', 'AT', null, 'D', ''],
@@ -110,9 +137,12 @@
       ['C29-166V', 'RD', null, 'D', 'Publicado con 65 y 90 mm según la versión.'],
       ['C29-167V', 'RT', 90, 'D', 'Extra suave.'], ['C29-179V', 'RT', 65, 'D', '2 puertas.'],
       ['GS29-718', 'AD', null, 'D', 'Vehículo publicado por Dobinsons; posición confirmada por el distribuidor.'],
-      ['GS29-719', 'AT', null, 'D', 'Vehículo publicado por Dobinsons; posición confirmada por el distribuidor.']] },
+      ['GS29-719', 'AT', null, 'D', 'Vehículo publicado por Dobinsons; posición confirmada por el distribuidor.'],
+      ['C29-181V', 'EX', 90, 'P', 'Es para JK, pero falta confirmar si va delante o atrás.'],
+      ['C29-182V', 'EX', 90, 'P', 'Es para JK, pero falta confirmar si va delante o atrás. Publicado con 65 y 90 mm.']] },
     { id: 'jeep-tj', marca: 'Jeep', modelo: 'Wrangler TJ', anios: '1996–2007', url: B + 'shop/jeep-60_front_coil-spring_c29-048-detail', piezas: [
-      ['C29-048', 'RD', 75, 'D', ''], ['C29-049', 'RT', null, 'P', ''], ['GS29-420', 'AD', null, 'D', '']] },
+      ['C29-048', 'RD', 75, 'D', ''], ['C29-049', 'RT', null, 'P', ''], ['GS29-420', 'AD', null, 'D', ''],
+      ['GS29-425S', 'AT', null, 'R', 'Un distribuidor lo publica como trasero y otro como delantero: confírmalo.']] },
     { id: 'l200-mv', marca: 'Mitsubishi', modelo: 'L200 MV', anios: '2024+', url: B + 'mitsubishi/mits-68', piezas: [
       ['C43-330', 'RD', 75, 'D', ''],
       ['GS43-806', 'AD', null, 'D', ''], ['IMS43-50806', 'AD', null, 'L', ''], ['MRA43-A806', 'AD', null, 'D', ''],
@@ -122,7 +152,8 @@
       ['GS43-800', 'AD', null, 'D', ''], ['IMS43-50800', 'AD', null, 'D', ''], ['MRA43-A800', 'AD', null, 'P', 'La lista sólo menciona 2006-2015.'],
       ['L43-162-R', 'RT', 30, 'D', '80 kg de carga constante.'], ['L43-163-R', 'RT', 30, 'D', 'Confort, carga mínima.'],
       ['IMS43-50801', 'AT', null, 'D', ''], ['MRA43-A801', 'AT', null, 'P', 'La lista sólo menciona 2006-2015.'],
-      ['UB59-453-2K', 'EX', null, 'D', 'Contiene 2 pernos en U. Aplica con L43-162-R.']] },
+      ['UB59-453-2K', 'EX', null, 'D', 'Contiene 2 pernos en U. Aplica con L43-162-R.'],
+      ['QR59-552K', 'RT', 32, 'L', 'Bloques de 1.25" que van bajo el muelle original; no incluye muelle.']] },
     { id: 'l200-ml', marca: 'Mitsubishi', modelo: 'L200 ML / MN', anios: '2006–2015', url: B + 'mitsubishi/mits-59/suspension', piezas: [
       ['GS43-800', 'AD', null, 'D', ''], ['IMS43-50800', 'AD', null, 'D', ''], ['MRA43-A800', 'AD', null, 'L', ''],
       ['IMS43-50801', 'AT', null, 'D', ''], ['MRA43-A801', 'AT', null, 'L', '']] },
@@ -146,7 +177,8 @@
     { id: 'jimny-old', marca: 'Suzuki', modelo: 'Jimny SN413 / JB43', anios: '1998–2018', url: B + 'suzuki/suz-55/suspension',
       nota: 'La lista ofrece C57-146 y C57-148 para 1998-2018+, pero Dobinsons sólo los publica para 2018+.', piezas: [
       ['GS57-617', 'AD', null, 'D', 'Dobinsons lo pide con resortes C57-046 o C57-048.'], ['IMS57-50617', 'AD', null, 'L', ''], ['MRA57-A617', 'AD', null, 'L', ''],
-      ['GS57-618', 'AT', null, 'D', 'Dobinsons lo pide con resorte C57-053.'], ['IMS57-50618', 'AT', null, 'L', ''], ['PR57-1426', 'EX', null, 'L', '']] },
+      ['GS57-618', 'AT', null, 'D', 'Dobinsons lo pide con resorte C57-053.'], ['IMS57-50618', 'AT', null, 'L', ''], ['PR57-1426', 'EX', null, 'L', ''],
+      ['C57-073', 'RT', 75, 'D', 'Del catálogo de resortes de enero 2026; hace pareja con C57-072.']] },
     { id: 'amarok', marca: 'Volkswagen', modelo: 'Amarok', anios: '2010–2020', url: B + 'volkswagen/volk-51/suspension', piezas: [
       ['C63-036', 'RD', 35, 'D', 'Hasta 70 kg de carga extra.'], ['C63-038T', 'RD', null, 'D', 'Sólo V6.'],
       ['GS63-010', 'AD', null, 'D', ''], ['GS63-011', 'AT', null, 'D', '']] },
