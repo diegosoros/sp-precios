@@ -52,6 +52,7 @@ td { padding:10px 8px; border-bottom:1px solid var(--linea); vertical-align:top;
 .conf .t { font-weight:700; } .conf .p { font-weight:700; font-size:1.1rem; font-variant-numeric:tabular-nums; text-align:right; }
 .conf .c { font-size:.83rem; color:var(--gris); overflow-wrap:anywhere; }
 .conf .e { text-align:right; }
+.hallado { text-align:left; width:100%; } .hallado span { font-weight:400; color:var(--gris); }
 .solo-imp { display:none; }
 @media (max-width:640px) {
   thead { display:none; }
@@ -89,8 +90,11 @@ td { padding:10px 8px; border-bottom:1px solid var(--linea); vertical-align:top;
   </section>
 
   <section class="panel no-imp" id="elige" hidden>
-    <div class="fila">
-      <label class="campo">Vehículo<select id="veh"></select></label>
+    <label class="campo busca">Escribe el vehículo que buscas<input type="search" id="buscar" placeholder="Ejemplo: hilux 2012" autocomplete="off" enterkeyhint="search"></label>
+    <div class="lista" id="hallados"></div>
+    <p class="nota" id="sinHallar" role="status"></p>
+    <div class="fila" style="margin-top:14px">
+      <label class="campo">O elígelo de la lista<select id="veh"></select></label>
       <label class="campo">Precio<select id="tipo"></select></label>
     </div>
     <p class="nota" id="vehNota"></p>
@@ -129,6 +133,7 @@ td { padding:10px 8px; border-bottom:1px solid var(--linea); vertical-align:top;
 <script src="lista.js"></script>
 <script src="catalogo.js"></script>
 <script src="motor.js"></script>
+<script src="buscador.js"></script>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
@@ -169,7 +174,8 @@ function iniciar(dejarCarga) {
   $('carga').hidden = !dejarCarga; $('cambiar').hidden = false;
   $('estado').textContent = 'Productos cargados: ' + Object.keys(L.productos).length;
   $('tipo').innerHTML = L.etiquetas.map((e, i) => `<option value="${i}">${esc(e)}</option>`).join('');
-  const disp = CATALOGO.filter(v => Motor.piezasConPrecio(v, L.productos).length);
+  const disp = disponibles();
+  $('buscar').value = ''; pintarBusqueda();
   const marcas = [...new Set(disp.map(v => v.marca))].sort();
   $('veh').innerHTML = '<option value="">Elige un vehículo</option>' + marcas.map(m => `<optgroup label="${esc(m)}">` +
     disp.filter(v => v.marca === m).map(v => `<option value="${v.id}">${esc(v.modelo)} (${esc(v.anios)})</option>`).join('') + '</optgroup>').join('');
@@ -198,6 +204,17 @@ function elegirVehiculo(id) {
     return p.length ? `<optgroup label="${t}">${p.map(x => opt(x.codigo)).join('')}</optgroup>` : '';
   }).join('') + '<optgroup label="Otros vehículos (verifica compatibilidad)">' + Object.keys(L.productos).filter(c => !uso.has(c)).map(opt).join('') + '</optgroup>';
   cargarConf(confs.length ? 0 : -1);
+}
+
+const disponibles = () => CATALOGO.filter(v => Motor.piezasConPrecio(v, L.productos).length);
+function pintarBusqueda() {
+  const t = $('buscar').value.trim(), h = t ? Buscador.buscar(t, disponibles()) : [];
+  $('hallados').innerHTML = h.map(v => `<button class="btn hallado" data-v="${v.id}">${esc(v.marca)} ${esc(v.modelo)} <span>${esc(v.anios)}</span></button>`).join('');
+  $('sinHallar').textContent = t && !h.length ? 'No encontré ese vehículo. Prueba sólo con el modelo, sin año ni versión.' : '';
+  return h;
+}
+function abrirHallado(id) {
+  elegirVehiculo(id); $('buscar').value = veh.marca + ' ' + veh.modelo; $('hallados').innerHTML = ''; $('buscar').blur();
 }
 
 const aRenglones = c => c.piezas.map(p => ({ codigo: p.codigo, cant: Motor.cantidad(p.codigo) }));
@@ -253,7 +270,11 @@ $('zona').ondragleave = () => $('zona').classList.remove('encima');
 $('zona').ondrop = e => { e.preventDefault(); $('zona').classList.remove('encima'); leerArchivo(e.dataTransfer.files[0]); };
 $('usarPegado').onclick = () => usarLista(Lista.leerTexto($('pegado').value), 'Pegado');
 $('cambiar').onclick = () => { $('carga').hidden = !$('carga').hidden; };
-$('veh').onchange = e => elegirVehiculo(e.target.value);
+$('veh').onchange = e => { $('buscar').value = ''; pintarBusqueda(); elegirVehiculo(e.target.value); };
+$('buscar').oninput = pintarBusqueda;
+$('buscar').onfocus = e => e.target.select();
+$('buscar').onkeydown = e => { if (e.key === 'Enter') { const h = pintarBusqueda(); if (h.length === 1) abrirHallado(h[0].id); } };
+$('hallados').onclick = e => { const b = e.target.closest('[data-v]'); if (b) abrirHallado(b.dataset.v); };
 $('tipo').onchange = () => { if (veh) pintar(); };
 $('lista').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { cargarConf(+b.dataset.c); $('actual').scrollIntoView({ block: 'start' }); } };
 $('detalle').onchange = e => { if (e.target.dataset.i) { renglones[+e.target.dataset.i].cant = Math.min(99, Math.max(1, Math.round(+e.target.value) || 1)); elegida = -1; pintar(); } };
