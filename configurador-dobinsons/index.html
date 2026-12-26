@@ -186,7 +186,7 @@ function elegirVehiculo(id) {
   veh = CATALOGO.find(v => v.id === id) || null;
   $('veh').value = id;
   $('actual').hidden = $('opciones').hidden = !veh;
-  $('vehNota').innerHTML = veh ? (veh.nota ? esc(veh.nota) + ' ' : '') + `<a href="${esc(veh.url)}" target="_blank" rel="noopener">Ver en dobinsons.com</a>` : '';
+  $('vehNota').innerHTML = veh ? (veh.nota ? esc(veh.nota) + ' ' : '') + `<a href="${esc(veh.url)}" target="_blank" rel="noopener">Ver fuente</a>` : '';
   if (!veh) return;
   confs = Motor.generar(veh, L.productos);
   const tot = c => Motor.cotizar(aRenglones(c), L.productos, 0).total;

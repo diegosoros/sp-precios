@@ -117,6 +117,8 @@
     { id: 'f150', marca: 'Ford', modelo: 'F-150', anios: '2014–2020', url: B + 'ford/ford-74/suspension', piezas: [
       ['GS19-042', 'AD', null, 'D', ''],
       ['C19-348', 'RD', 60, 'R', 'Motor V8 gasolina, carga original. Los años varían según el vendedor (2014-2018 o 2014-2022).']] },
+    { id: 'f150-blindada', marca: 'Ford', modelo: 'F-150 blindada', anios: '2009–2014', url: 'https://www.dynamicdefensesolutions.com/Dobinson-armored-cars-suspension.pdf', nota: 'Sólo para vehículos blindados.', piezas: [
+      ['C19-468', 'RD', null, 'R', 'Del catálogo Dobinsons de blindados: para 150–250 kg de blindaje.']] },
     { id: 'bt50', marca: 'Mazda', modelo: 'BT-50 UP/UR', anios: '2011–2020', url: B + 'mazda/maz-54/suspension', piezas: [
       ['C19-458', 'RD', 75, 'L', '0–50 kg.'], ['GS19-092', 'AD', null, 'D', ''], ['IMS19-50092', 'AD', null, 'L', ''],
       ['GS19-081T', 'AT', null, 'D', ''], ['IMS19-50081T', 'AT', null, 'D', ''], ['MRA19-A081T', 'AT', null, 'D', ''],
