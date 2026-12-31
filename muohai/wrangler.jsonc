@@ -1,0 +1,13 @@
+{
+  "name": "muohai",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "d1_databases": [
+    // Reemplaza database_id con el que imprime: npx wrangler d1 create muohai
+    { "binding": "DB", "database_name": "muohai", "database_id": "00000000-0000-0000-0000-000000000000" }
+  ],
+  "ratelimits": [
+    { "name": "LIMITE", "namespace_id": "1001", "simple": { "limit": 12, "period": 60 } }
+  ]
+}

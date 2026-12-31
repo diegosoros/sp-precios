@@ -1,0 +1,804 @@
+{
+ "moneda": "MXN",
+ "contacto": "muohaiswimwear@gmail.com",
+ "envios": {
+  "MX": {
+   "nombre": "México",
+   "precio": 0
+  },
+  "US": {
+   "nombre": "Estados Unidos",
+   "precio": 340
+  },
+  "CA": {
+   "nombre": "Canadá",
+   "precio": 340
+  }
+ },
+ "productos": [
+  {
+   "id": "products-marea-brava-set",
+   "nombre": "Conjunto Marea Brava",
+   "tipo": "conjunto",
+   "precio": 1299,
+   "edicionLimitada": true,
+   "titular": "La energía del mar",
+   "descripcion": "Un diseño original MÜOHAI inspirado en la fuerza, el movimiento y la energía del mar. Combina un print exclusivo con confección artesanal y la libertad de elegir la combinación que mejor se adapte a ti.",
+   "detalles": [
+    "Hecho a mano en México",
+    "Diseño y print original MÜOHAI",
+    "Reversible",
+    "Sin costuras"
+   ],
+   "modelo": "",
+   "opciones": [
+    {
+     "nombre": "Talla",
+     "valores": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ]
+    },
+    {
+     "nombre": "Corte del top",
+     "valores": [
+      "Triángulo",
+      "Sport top",
+      "Crop top",
+      "Strapless",
+      "Strap strip"
+     ]
+    },
+    {
+     "nombre": "Corte del bottom",
+     "valores": [
+      "Tradicional",
+      "Brasileño",
+      "Cheeky",
+      "Alana",
+      "Tanga"
+     ]
+    }
+   ],
+   "fotos": 4
+  },
+  {
+   "id": "conjunto-cowdog",
+   "nombre": "Conjunto CowDog",
+   "tipo": "conjunto",
+   "precio": 1299,
+   "edicionLimitada": true,
+   "titular": "Perritos vaqueros",
+   "descripcion": "Un print original MÜOHAI con actitud western y un toque divertido. Nuestros perritos vaqueros, confección artesanal y diferentes cortes para crear el bikini a tu manera.",
+   "detalles": [
+    "Hecho a mano en México",
+    "Diseño y print original MÜOHAI",
+    "Reversible",
+    "Sin costuras",
+    "Incluye llavero de edición limitada hecho por nosotros"
+   ],
+   "modelo": "La modelo usa top Triángulo talla M y bottom Alana talla L.",
+   "opciones": [
+    {
+     "nombre": "Talla",
+     "valores": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ]
+    },
+    {
+     "nombre": "Corte del top",
+     "valores": [
+      "Triángulo",
+      "Sport top",
+      "Crop top",
+      "Strapless",
+      "Strap strip"
+     ]
+    },
+    {
+     "nombre": "Corte del bottom",
+     "valores": [
+      "Tradicional",
+      "Brasileño",
+      "Cheeky",
+      "Alana",
+      "Tanga"
+     ]
+    }
+   ],
+   "fotos": 4
+  },
+  {
+   "id": "conjunto-cowdog-azul",
+   "nombre": "Conjunto CowDog Azul",
+   "tipo": "conjunto",
+   "precio": 1299,
+   "edicionLimitada": true,
+   "titular": "Perritos vaqueros, en azul",
+   "descripcion": "Un print original MÜOHAI con actitud western y un toque divertido. Nuestros perritos vaqueros en azul, confección artesanal y diferentes cortes para crear el bikini a tu manera.",
+   "detalles": [
+    "Hecho a mano en México",
+    "Diseño y print original MÜOHAI",
+    "Reversible",
+    "Sin costuras",
+    "Incluye llavero de edición limitada hecho por nosotros"
+   ],
+   "modelo": "La modelo usa top Triángulo talla M y bottom Alana talla L.",
+   "opciones": [
+    {
+     "nombre": "Talla",
+     "valores": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ]
+    },
+    {
+     "nombre": "Corte del top",
+     "valores": [
+      "Triángulo",
+      "Sport top",
+      "Crop top",
+      "Strapless",
+      "Strap strip"
+     ]
+    },
+    {
+     "nombre": "Corte del bottom",
+     "valores": [
+      "Tradicional",
+      "Brasileño",
+      "Cheeky",
+      "Alana",
+      "Tanga"
+     ]
+    }
+   ],
+   "fotos": 3
+  },
+  {
+   "id": "conjunto-marea-rosa",
+   "nombre": "Conjunto Marea Rosa",
+   "tipo": "conjunto",
+   "precio": 1299,
+   "edicionLimitada": true,
+   "titular": "Creado para destacar",
+   "descripcion": "Un diseño original MÜOHAI creado para destacar. Combina un print exclusivo con confección artesanal, un fit favorecedor y la posibilidad de elegir la combinación que mejor se adapte a ti.",
+   "detalles": [
+    "Hecho a mano en México",
+    "Diseño y print original MÜOHAI",
+    "Sin costuras"
+   ],
+   "modelo": "La modelo usa top Triángulo talla L y bottom Brasileño talla M.",
+   "opciones": [
+    {
+     "nombre": "Talla",
+     "valores": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ]
+    },
+    {
+     "nombre": "Corte del top",
+     "valores": [
+      "Triángulo",
+      "Sport top",
+      "Crop top",
+      "Strapless",
+      "Strap strip"
+     ]
+    },
+    {
+     "nombre": "Corte del bottom",
+     "valores": [
+      "Tradicional",
+      "Brasileño",
+      "Cheeky",
+      "Alana",
+      "Tanga"
+     ]
+    }
+   ],
+   "fotos": 4
+  },
+  {
+   "id": "kainani-set",
+   "nombre": "Conjunto Kainani",
+   "tipo": "conjunto",
+   "precio": 1299,
+   "edicionLimitada": true,
+   "titular": "A tu manera",
+   "descripcion": "Un diseño original MÜOHAI hecho a mano para que lo uses a tu manera. Combina nuestro print exclusivo con un fit cómodo, femenino y personalizable.",
+   "detalles": [
+    "Hecho a mano en México",
+    "Diseño y print original MÜOHAI"
+   ],
+   "modelo": "",
+   "opciones": [
+    {
+     "nombre": "Talla",
+     "valores": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ]
+    },
+    {
+     "nombre": "Corte del top",
+     "valores": [
+      "Triángulo",
+      "Sport top",
+      "Crop top",
+      "Strapless",
+      "Strap strip"
+     ]
+    },
+    {
+     "nombre": "Corte del bottom",
+     "valores": [
+      "Tradicional",
+      "Brasileño",
+      "Cheeky",
+      "Alana",
+      "Tanga"
+     ]
+    }
+   ],
+   "fotos": 5
+  },
+  {
+   "id": "kaimana-set",
+   "nombre": "Conjunto Kaimana",
+   "tipo": "conjunto",
+   "precio": 1299,
+   "edicionLimitada": true,
+   "titular": "Cada set es único",
+   "descripcion": "Combina calidad artesanal con los diseños originales de MÜOHAI. Cada pieza está hecha a mano, así que cada set es verdaderamente único.",
+   "detalles": [
+    "Hecho a mano en México",
+    "Diseño exclusivo"
+   ],
+   "modelo": "La modelo usa talla S.",
+   "opciones": [
+    {
+     "nombre": "Talla",
+     "valores": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ]
+    },
+    {
+     "nombre": "Corte del top",
+     "valores": [
+      "Triángulo",
+      "Sport top",
+      "Crop top",
+      "Strapless",
+      "Strap strip"
+     ]
+    },
+    {
+     "nombre": "Corte del bottom",
+     "valores": [
+      "Tradicional",
+      "Brasileño",
+      "Cheeky",
+      "Alana",
+      "Tanga"
+     ]
+    }
+   ],
+   "fotos": 5
+  },
+  {
+   "id": "nali-set",
+   "nombre": "Conjunto Nali",
+   "tipo": "conjunto",
+   "precio": 1299,
+   "edicionLimitada": true,
+   "titular": "Retro y reversible",
+   "descripcion": "Un diseño original MÜOHAI hecho a mano, reversible y sin costuras. Combina un estilo retro con un fit cómodo y versátil, pensado para que elijas la combinación que mejor se adapte a ti.",
+   "detalles": [
+    "Hecho a mano en México",
+    "Diseño y print original MÜOHAI",
+    "Reversible",
+    "Sin costuras"
+   ],
+   "modelo": "La modelo usa talla S, corte Alana.",
+   "opciones": [
+    {
+     "nombre": "Talla",
+     "valores": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ]
+    },
+    {
+     "nombre": "Corte del top",
+     "valores": [
+      "Triángulo",
+      "Sport top",
+      "Crop top",
+      "Strapless",
+      "Strap strip"
+     ]
+    },
+    {
+     "nombre": "Corte del bottom",
+     "valores": [
+      "Tradicional",
+      "Brasileño",
+      "Cheeky",
+      "Alana",
+      "Tanga"
+     ]
+    }
+   ],
+   "fotos": 5
+  },
+  {
+   "id": "malie-set",
+   "nombre": "Conjunto Malie",
+   "tipo": "conjunto",
+   "precio": 1299,
+   "edicionLimitada": true,
+   "titular": "Dos caras, un bikini",
+   "descripcion": "Un diseño original MÜOHAI reversible y sin costuras, hecho a mano para darte comodidad, versatilidad y un fit limpio. Crea diferentes combinaciones con una sola pieza.",
+   "detalles": [
+    "Hecho a mano en México",
+    "Diseño y print original MÜOHAI",
+    "Reversible",
+    "Sin costuras"
+   ],
+   "modelo": "La modelo usa top y bottom talla S, corte Alana.",
+   "opciones": [
+    {
+     "nombre": "Talla",
+     "valores": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ]
+    },
+    {
+     "nombre": "Corte del top",
+     "valores": [
+      "Triángulo",
+      "Sport top",
+      "Crop top",
+      "Strapless",
+      "Strap tiras"
+     ]
+    },
+    {
+     "nombre": "Corte del bottom",
+     "valores": [
+      "Tradicional",
+      "Brasileño",
+      "Cheeky",
+      "Alana",
+      "Tanga"
+     ]
+    }
+   ],
+   "fotos": 5
+  },
+  {
+   "id": "coral-set",
+   "nombre": "Conjunto Coral",
+   "tipo": "conjunto",
+   "precio": 1299,
+   "edicionLimitada": true,
+   "titular": "Vida marina",
+   "descripcion": "Un diseño original MÜOHAI inspirado en la vida marina, hecho a mano para combinar comodidad, versatilidad y un look llamativo.",
+   "detalles": [
+    "Hecho a mano en México",
+    "Diseño y print original MÜOHAI",
+    "Reversible",
+    "Sin costuras"
+   ],
+   "modelo": "La modelo usa top talla M y bottom talla S, corte Alana.",
+   "opciones": [
+    {
+     "nombre": "Talla",
+     "valores": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ]
+    },
+    {
+     "nombre": "Corte del top",
+     "valores": [
+      "Triángulo",
+      "Sport top",
+      "Crop top",
+      "Strapless",
+      "Strap tiras"
+     ]
+    },
+    {
+     "nombre": "Corte del bottom",
+     "valores": [
+      "Tradicional",
+      "Brasileño",
+      "Cheeky",
+      "Alana",
+      "Tanga"
+     ]
+    }
+   ],
+   "fotos": 4
+  },
+  {
+   "id": "kai-set",
+   "nombre": "Conjunto Kai",
+   "tipo": "conjunto",
+   "precio": 1299,
+   "edicionLimitada": true,
+   "titular": "Fit con soporte",
+   "descripcion": "Un diseño original MÜOHAI pensado para combinar comodidad, soporte y versatilidad. Un fit cómodo y seguro sin perder el estilo.",
+   "detalles": [
+    "Hecho a mano en México",
+    "Diseño y print original MÜOHAI",
+    "Reversible",
+    "Sin costuras",
+    "Fit con soporte"
+   ],
+   "modelo": "La modelo usa Sport top y corte Alana en tanga, talla S.",
+   "opciones": [
+    {
+     "nombre": "Talla",
+     "valores": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ]
+    },
+    {
+     "nombre": "Corte del top",
+     "valores": [
+      "Triángulo",
+      "Sport top",
+      "Crop top",
+      "Strapless",
+      "Strap strip"
+     ]
+    },
+    {
+     "nombre": "Corte del bottom",
+     "valores": [
+      "Tradicional",
+      "Brasileño",
+      "Cheeky",
+      "Alana",
+      "Tanga"
+     ]
+    }
+   ],
+   "fotos": 5
+  },
+  {
+   "id": "alana-set",
+   "nombre": "Conjunto Alana",
+   "tipo": "conjunto",
+   "precio": 999,
+   "edicionLimitada": true,
+   "titular": "Minimalista",
+   "descripcion": "Un diseño original MÜOHAI, hecho a mano y sin costuras para ofrecer un fit limpio, cómodo y favorecedor. Una estética minimalista que personalizas con el corte.",
+   "detalles": [
+    "Hecho a mano en México",
+    "Diseño original MÜOHAI",
+    "Sin costuras"
+   ],
+   "modelo": "La modelo usa talla S.",
+   "opciones": [
+    {
+     "nombre": "Talla",
+     "valores": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ]
+    },
+    {
+     "nombre": "Corte del top",
+     "valores": [
+      "Triángulo",
+      "Sport top",
+      "Crop top",
+      "Strapless",
+      "Strap strip"
+     ]
+    },
+    {
+     "nombre": "Corte del bottom",
+     "valores": [
+      "Tradicional",
+      "Brasileño",
+      "Cheeky",
+      "Alana",
+      "Tanga"
+     ]
+    }
+   ],
+   "fotos": 5
+  },
+  {
+   "id": "basic-black-set",
+   "nombre": "MÜOHAI Basic Set",
+   "tipo": "conjunto",
+   "precio": 899,
+   "edicionLimitada": false,
+   "titular": "El básico que tú diseñas",
+   "descripcion": "Elige tu color favorito, combina el top y el bottom que más te gusten y crea un MÜOHAI hecho a tu manera. Confeccionado a mano, sin costuras y pensado para adaptarse a ti.",
+   "detalles": [
+    "Hecho a mano en México",
+    "Sin costuras",
+    "Tú eliges el color"
+   ],
+   "modelo": "",
+   "opciones": [
+    {
+     "nombre": "Color",
+     "texto": true,
+     "ayuda": "Escribe el color que quieres"
+    },
+    {
+     "nombre": "Talla",
+     "valores": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ]
+    },
+    {
+     "nombre": "Corte del top",
+     "valores": [
+      "Triángulo",
+      "Sport top",
+      "Crop top",
+      "Strapless",
+      "Strap tiras",
+      "Triángulo tiras"
+     ]
+    },
+    {
+     "nombre": "Corte del bottom",
+     "valores": [
+      "Tradicional",
+      "Brasileño",
+      "Cheeky",
+      "Alana",
+      "Tanga"
+     ]
+    }
+   ],
+   "fotos": 4
+  },
+  {
+   "id": "body-blknd",
+   "nombre": "Body BLKND",
+   "tipo": "bodysuit",
+   "precio": 1099,
+   "edicionLimitada": false,
+   "titular": "Un ícono MÜOHAI",
+   "descripcion": "Una de las piezas más icónicas de MÜOHAI. Un bodysuit de líneas limpias, ajuste favorecedor y diseño versátil, para usar tanto en playa como fuera de ella.",
+   "detalles": [
+    "Hecho a mano en México",
+    "Diseño original MÜOHAI",
+    "Traje de baño o bodysuit"
+   ],
+   "modelo": "",
+   "opciones": [
+    {
+     "nombre": "Color",
+     "valores": [
+      "Negro",
+      "Blanco",
+      "Gris",
+      "Oro rosa",
+      "Azul marino",
+      "Morado",
+      "Amarillo",
+      "Rojo",
+      "Rosa",
+      "Naranja",
+      "Beige",
+      "Azul",
+      "Plata"
+     ]
+    },
+    {
+     "nombre": "Talla",
+     "valores": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ]
+    },
+    {
+     "nombre": "Corte del bottom",
+     "valores": [
+      "Tradicional",
+      "Brasileño",
+      "Cheeky",
+      "Alana",
+      "Tanga"
+     ]
+    }
+   ],
+   "fotos": 5
+  },
+  {
+   "id": "bodysuit-keanu",
+   "nombre": "Bodysuit Keanu",
+   "tipo": "bodysuit",
+   "precio": 1099,
+   "edicionLimitada": false,
+   "titular": "Cut-out atrevido",
+   "descripcion": "Un diseño original MÜOHAI de líneas atrevidas y fit favorecedor, hecho a mano en México para destacar tanto en playa como fuera de ella.",
+   "detalles": [
+    "Hecho a mano en México",
+    "Diseño cut-out",
+    "Traje de baño o bodysuit"
+   ],
+   "modelo": "La modelo usa talla S, corte Alana.",
+   "opciones": [
+    {
+     "nombre": "Color",
+     "valores": [
+      "Negro",
+      "Plata",
+      "Blanco",
+      "Amarillo",
+      "Rojo",
+      "Rosa",
+      "Naranja",
+      "Azul"
+     ]
+    },
+    {
+     "nombre": "Talla",
+     "valores": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ]
+    },
+    {
+     "nombre": "Corte del bottom",
+     "valores": [
+      "Tradicional",
+      "Brasileño",
+      "Cheeky",
+      "Alana",
+      "Tanga"
+     ]
+    }
+   ],
+   "fotos": 5
+  },
+  {
+   "id": "bodysuit-kaili",
+   "nombre": "Bodysuit Kaili",
+   "tipo": "bodysuit",
+   "precio": 1099,
+   "edicionLimitada": false,
+   "titular": "Silueta minimalista",
+   "descripcion": "Un diseño original MÜOHAI de líneas limpias y silueta favorecedora, pensado para funcionar tanto como traje de baño como bodysuit.",
+   "detalles": [
+    "Hecho a mano en México",
+    "Silueta minimalista",
+    "Traje de baño o bodysuit"
+   ],
+   "modelo": "La modelo usa talla S, corte Tanga.",
+   "opciones": [
+    {
+     "nombre": "Color",
+     "valores": [
+      "Negro",
+      "Beige",
+      "Azul",
+      "Clear",
+      "Naranja",
+      "Rosa",
+      "Rojo",
+      "Amarillo",
+      "Blanco",
+      "Plata"
+     ]
+    },
+    {
+     "nombre": "Talla",
+     "valores": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ]
+    },
+    {
+     "nombre": "Corte del bottom",
+     "valores": [
+      "Tradicional",
+      "Brasileño",
+      "Cheeky",
+      "Alana",
+      "Tanga"
+     ]
+    }
+   ],
+   "fotos": 4
+  },
+  {
+   "id": "bodysuit-straple",
+   "nombre": "Bodysuit Alana Strapless",
+   "tipo": "bodysuit",
+   "precio": 999,
+   "edicionLimitada": true,
+   "titular": "Sin tirantes",
+   "descripcion": "Un diseño original MÜOHAI de silueta limpia, espalda baja y corte alto en cadera, pensado para estilizar la figura con un look minimalista.",
+   "detalles": [
+    "Hecho a mano en México",
+    "Corte alto en cadera",
+    "Espalda tipo tanga"
+   ],
+   "modelo": "La modelo usa talla S, corte Tanga.",
+   "opciones": [
+    {
+     "nombre": "Talla",
+     "valores": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ]
+    },
+    {
+     "nombre": "Corte del bottom",
+     "valores": [
+      "Tradicional",
+      "Brasileño",
+      "Cheeky",
+      "Alana",
+      "Tanga"
+     ]
+    }
+   ],
+   "fotos": 4
+  }
+ ]
+}
